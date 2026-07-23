@@ -1,12 +1,21 @@
 # Arena Mode — Claude Code Plugin
 
-**Arena Mode** runs multiple independent agents on the *exact same task* in parallel, then scores and ranks their solutions. It is inspired by Grok Build’s Arena feature and shipped as a Claude Code plugin that adds the `/arena` skill.
+**Arena Mode** runs multiple independent agents on the *exact same task* in parallel, then scores and ranks their solutions. It is inspired by Grok Build’s Arena feature and shipped as a Claude Code plugin that adds the `/arena-mode:arena` skill (bare `/arena` when installed manually).
 
 This is useful whenever a problem has multiple valid approaches (refactors, design decisions, optimizations, ambiguous bugs, etc.). Instead of trusting a single agent path, you get competing solutions and a clear ranking.
 
 ---
 
 ## Install
+
+From your shell:
+
+```
+claude plugin marketplace add https://github.com/irr/arena-mode
+claude plugin install arena-mode@irrlab.ai
+```
+
+Or inside a Claude Code session:
 
 ```
 /plugin marketplace add https://github.com/irr/arena-mode
@@ -15,7 +24,7 @@ This is useful whenever a problem has multiple valid approaches (refactors, desi
 
 Then invoke it:
 
-/arena "your task here"
+/arena-mode:arena "your task here"
 
 Defaults: `n=4`, `strategy=judge`, current session model for all agents.
 
@@ -23,11 +32,11 @@ Defaults: `n=4`, `strategy=judge`, current session model for all agents.
 
 ## Quick Start
 
-/arena "Refactor the auth middleware to support both JWT and API keys without breaking existing clients" n=4 strategy=judge
+/arena-mode:arena "Refactor the auth middleware to support both JWT and API keys without breaking existing clients" n=4 strategy=judge
 
 Or simply:
 
-/arena "your task here"
+/arena-mode:arena "your task here"
 
 ### Manual install (without the marketplace)
 
@@ -36,11 +45,13 @@ Copy the skill to one of these locations:
 - Project: `.claude/skills/arena/SKILL.md`
 - User: `~/.claude/skills/arena/SKILL.md`
 
+Installed this way (not as a plugin), invoke it with the bare name `/arena "your task here"` — the `arena-mode:` prefix applies only to the plugin install.
+
 ---
 
 ## Invocation Syntax
 
-/arena "<task description>" [n=<number>] [strategy=<name>] [solver-model=<name>] [judge-model=<name>] [model=<name>]
+/arena-mode:arena "<task description>" [n=<number>] [strategy=<name>] [solver-model=<name>] [judge-model=<name>] [model=<name>]
 
 | Argument          | Required | Default                | Description |
 |-------------------|----------|------------------------|-------------|
@@ -61,7 +72,7 @@ Version-suffixed names (e.g. `opus-4.8`, `sonnet-5`) are NOT accepted — the su
 
 You can also tell the solvers to use another skill by mentioning it inside the task string. Example:
 
-/arena "using the data engineer skill, optimize the database query that fetches user permissions — keep the same public API" n=3 strategy=main
+/arena-mode:arena "using the data engineer skill, optimize the database query that fetches user permissions — keep the same public API" n=3 strategy=main
 
 ---
 
@@ -156,19 +167,19 @@ You can also tell the solvers to use another skill by mentioning it inside the t
 
 **Judge strategy (recommended)**
 
-/arena "Refactor the auth middleware to support both JWT and API keys without breaking existing clients" n=4 strategy=judge
+/arena-mode:arena "Refactor the auth middleware to support both JWT and API keys without breaking existing clients" n=4 strategy=judge
 
 **Judge with different models for solvers and judge**
 
-/arena "Refactor the auth middleware to support both JWT and API keys without breaking existing clients" n=4 strategy=judge solver-model=sonnet judge-model=opus
+/arena-mode:arena "Refactor the auth middleware to support both JWT and API keys without breaking existing clients" n=4 strategy=judge solver-model=sonnet judge-model=opus
 
 **Main strategy + another skill**
 
-/arena "using the data engineer skill, optimize the database query that fetches user permissions — keep the same public API" n=3 strategy=main
+/arena-mode:arena "using the data engineer skill, optimize the database query that fetches user permissions — keep the same public API" n=3 strategy=main
 
 **Tournament strategy with a single model for everything**
 
-/arena "Design the new rate-limiting system for the public API. Compare token-bucket vs sliding-window vs fixed-window approaches and recommend one" n=4 strategy=tournament model=sonnet
+/arena-mode:arena "Design the new rate-limiting system for the public API. Compare token-bucket vs sliding-window vs fixed-window approaches and recommend one" n=4 strategy=tournament model=sonnet
 
 ### Worked examples (real captured runs)
 

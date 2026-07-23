@@ -9,7 +9,7 @@ subagents with `model=sonnet`, then applied its strategy's evaluation.
 - **Captured:** 2026-07-23. Outputs are verbatim; only labels (A–D / #1–#4) were added.
 
 > **Note on the task wording.** The original idea was
-> `/arena "provide me a short explanation regarding LLM training techniques and the best framework available" ...`.
+> `/arena-mode:arena "provide me a short explanation regarding LLM training techniques and the best framework available" ...`.
 > That phrasing is wordy ("provide me a short explanation regarding") and vague
 > ("best framework available" — best for *what* stage?), giving evaluators weak
 > ranking criteria. The version above enumerates the techniques and asks for a
@@ -37,7 +37,7 @@ hardware assumptions) — which is exactly what the rankings below reward.
 ## Execution 1 — `tournament`
 
 ```
-/arena "Explain the main LLM training techniques (pretraining, supervised fine-tuning, RLHF, PEFT/LoRA) and recommend the best open-source framework for each, with a one-line justification" n=4 strategy=tournament model=sonnet
+/arena-mode:arena "Explain the main LLM training techniques (pretraining, supervised fine-tuning, RLHF, PEFT/LoRA) and recommend the best open-source framework for each, with a one-line justification" n=4 strategy=tournament model=sonnet
 ```
 
 Solutions compete through pairwise critiques (all 6 pairs), then a ranking is
@@ -116,7 +116,7 @@ produced from the critiques + rubric.
 ## Execution 2 — `main`
 
 ```
-/arena "Explain the main LLM training techniques (pretraining, supervised fine-tuning, RLHF, PEFT/LoRA) and recommend the best open-source framework for each, with a one-line justification" n=4 strategy=main model=sonnet
+/arena-mode:arena "Explain the main LLM training techniques (pretraining, supervised fine-tuning, RLHF, PEFT/LoRA) and recommend the best open-source framework for each, with a one-line justification" n=4 strategy=main model=sonnet
 ```
 
 The main orchestrator evaluates and ranks the solutions itself — no separate
@@ -151,7 +151,7 @@ Judge subagent.
 ## Execution 3 — `judge`
 
 ```
-/arena "Explain the main LLM training techniques (pretraining, supervised fine-tuning, RLHF, PEFT/LoRA) and recommend the best open-source framework for each, with a one-line justification" n=4 strategy=judge model=sonnet
+/arena-mode:arena "Explain the main LLM training techniques (pretraining, supervised fine-tuning, RLHF, PEFT/LoRA) and recommend the best open-source framework for each, with a one-line justification" n=4 strategy=judge model=sonnet
 ```
 
 Four solvers generate independently; a dedicated **Judge** subagent ranks the
