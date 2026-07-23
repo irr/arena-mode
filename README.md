@@ -1,6 +1,6 @@
-# Arena Mode Skill for Claude Code
+# Arena Mode — Claude Code Plugin
 
-**Arena Mode** runs multiple independent agents on the *exact same task* in parallel, then scores and ranks their solutions. It is inspired by Grok Build’s Arena feature and implemented as a reusable Claude Code skill.
+**Arena Mode** runs multiple independent agents on the *exact same task* in parallel, then scores and ranks their solutions. It is inspired by Grok Build’s Arena feature and shipped as a Claude Code plugin that adds the `/arena` skill.
 
 This is useful whenever a problem has multiple valid approaches (refactors, design decisions, optimizations, ambiguous bugs, etc.). Instead of trusting a single agent path, you get competing solutions and a clear ranking.
 
