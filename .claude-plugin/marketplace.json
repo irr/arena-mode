@@ -1,0 +1,16 @@
+{
+  "name": "irrlab.ai",
+  "owner": {
+    "name": "irrlab.ai (irr)"
+  },
+  "metadata": {
+    "description": "irrlab.ai Claude Code plugin marketplace — skills and tools by irr."
+  },
+  "plugins": [
+    {
+      "name": "arena-mode",
+      "source": ".",
+      "description": "Run N independent agents on the same task in parallel and rank their solutions. Provides the /arena skill (judge, main, tournament strategies) with per-role model selection (solver-model, judge-model, model)."
+    }
+  ]
+}

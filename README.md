@@ -6,14 +6,22 @@ This is useful whenever a problem has multiple valid approaches (refactors, desi
 
 ---
 
-## Quick Start
+## Install
 
-Place the skill in one of these locations:
-
-- Project: `.claude/skills/arena/SKILL.md`
-- User: `~/.claude/skills/arena/SKILL.md`
+```
+/plugin marketplace add https://github.com/irr/arena-mode
+/plugin install arena-mode@irrlab.ai
+```
 
 Then invoke it:
+
+/arena "your task here"
+
+Defaults: `n=4`, `strategy=judge`, current session model for all agents.
+
+---
+
+## Quick Start
 
 /arena "Refactor the auth middleware to support both JWT and API keys without breaking existing clients" n=4 strategy=judge
 
@@ -21,7 +29,12 @@ Or simply:
 
 /arena "your task here"
 
-Defaults: `n=4`, `strategy=judge`, current session model for all agents.
+### Manual install (without the marketplace)
+
+Copy the skill to one of these locations:
+
+- Project: `.claude/skills/arena/SKILL.md`
+- User: `~/.claude/skills/arena/SKILL.md`
 
 ---
 
@@ -157,12 +170,22 @@ You can also tell the solvers to use another skill by mentioning it inside the t
 
 /arena "Design the new rate-limiting system for the public API. Compare token-bucket vs sliding-window vs fixed-window approaches and recommend one" n=4 strategy=tournament model=sonnet
 
+### Worked examples (real captured runs)
+
+See [**docs/arena-examples.md**](docs/arena-examples.md) for the same task run under all three strategies (`tournament`, `main`, `judge`) with `n=4 model=sonnet` — full solver outputs and each strategy's ranking.
+
 ---
 
 ## Files
 
 ```
-arena/
-├── SKILL.md
-README.md
+arena-mode/
+├── .claude-plugin/
+│   ├── plugin.json
+│   └── marketplace.json
+├── skills/
+│   └── arena/
+│       └── SKILL.md
+├── README.md
+└── LICENSE
 ```

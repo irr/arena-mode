@@ -1,0 +1,11 @@
+{
+  "name": "arena-mode",
+  "version": "0.1.0",
+  "description": "Run N independent agents on the exact same task in parallel, then score and rank their solutions. Adds the /arena skill with judge, main, and tournament strategies for refactors, design trade-offs, ambiguous bugs, and optimizations.",
+  "author": {
+    "name": "irrlab.ai (irr)"
+  },
+  "homepage": "https://github.com/irr/arena-mode",
+  "license": "MIT",
+  "keywords": ["arena", "multi-agent", "parallel", "ranking", "judge", "skill"]
+}
