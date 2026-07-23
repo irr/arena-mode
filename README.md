@@ -43,6 +43,9 @@ Model parsing rules:
 - If `solver-model=` or `judge-model=` is given → they override `model=` for that role.
 - If nothing is specified → use the current session model for everything.
 
+Valid model names (aliases only): `opus`, `sonnet`, `haiku`, `fable`.
+Version-suffixed names (e.g. `opus-4.8`, `sonnet-5`) are NOT accepted — the subagent model arg takes aliases only. Aliases track the current family default. Anything else falls back to the session model + warn.
+
 You can also tell the solvers to use another skill by mentioning it inside the task string. Example:
 
 /arena "using the data engineer skill, optimize the database query that fetches user permissions — keep the same public API" n=3 strategy=main

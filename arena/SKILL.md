@@ -26,6 +26,9 @@ Parsing rules for models:
 - If nothing is specified → use the current session model for everything.
 - Unknown or invalid model names → fall back to the current session model and warn the user.
 
+Valid model names (aliases only): `opus`, `sonnet`, `haiku`, `fable`.
+Version-suffixed names (e.g. `opus-4.8`, `sonnet-5`) are NOT accepted — the subagent model arg takes aliases only. Aliases track the current family default. Anything else falls back to the session model + warn.
+
 Example that must work exactly:
 
 /arena "Refactor the auth middleware to support both JWT and API keys without breaking existing clients" n=4 strategy=judge solver-model=sonnet judge-model=opus
