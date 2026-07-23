@@ -147,5 +147,5 @@ You can also tell the solvers to use another skill by mentioning it inside the t
 ```
 arena/
 ├── SKILL.md
-└── README.md
+README.md
 ```
