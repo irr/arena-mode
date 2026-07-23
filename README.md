@@ -21,19 +21,27 @@ Or simply:
 
 /arena "your task here"
 
-Defaults: `n=4`, `strategy=judge`.
+Defaults: `n=4`, `strategy=judge`, current session model for all agents.
 
 ---
 
 ## Invocation Syntax
 
-/arena "<task description>" [n=<number>] [strategy=<name>]
+/arena "<task description>" [n=<number>] [strategy=<name>] [solver-model=<name>] [judge-model=<name>] [model=<name>]
 
-| Argument     | Required | Default   | Description |
-|--------------|----------|-----------|-------------|
-| task         | Yes      | —         | The problem every solver must solve (quoted string recommended) |
-| `n=`         | No       | `4`       | Number of independent solver agents (recommended 3–6) |
-| `strategy=`  | No       | `judge`   | Evaluation strategy: `judge`, `main`, or `tournament` |
+| Argument          | Required | Default                | Description |
+|-------------------|----------|------------------------|-------------|
+| task              | Yes      | —                      | The problem every solver must solve (quoted string recommended) |
+| `n=`              | No       | `4`                    | Number of independent solver agents (recommended 3–6) |
+| `strategy=`       | No       | `judge`                | Evaluation strategy: `judge`, `main`, or `tournament` |
+| `solver-model=`   | No       | current session model  | Model used by all solver subagents |
+| `judge-model=`    | No       | current session model  | Model used by the Judge (only when strategy=judge) |
+| `model=`          | No       | current session model  | Shorthand that sets both solver-model and judge-model |
+
+Model parsing rules:
+- If only `model=` is given → apply it to both solvers and judge.
+- If `solver-model=` or `judge-model=` is given → they override `model=` for that role.
+- If nothing is specified → use the current session model for everything.
 
 You can also tell the solvers to use another skill by mentioning it inside the task string. Example:
 
@@ -46,9 +54,9 @@ You can also tell the solvers to use another skill by mentioning it inside the t
 ### 1. `judge` (default, recommended)
 
 **How it works**
-- Spawn N independent solver subagents in parallel.
+- Spawn N independent solver subagents in parallel (using solver-model).
 - Each solver returns an approach summary, the solution, confidence, and risks.
-- Spawn one dedicated Judge subagent that ranks the anonymized solutions.
+- Spawn one dedicated Judge subagent (using judge-model) that ranks the anonymized solutions.
 - Present the ranking to you.
 
 **When to use**
@@ -58,6 +66,7 @@ You can also tell the solvers to use another skill by mentioning it inside the t
 **Pros**
 - Strong separation of concerns
 - Less bias in ranking
+- You can use a cheaper model for solvers and a stronger model for the Judge
 
 **Cons**
 - One extra subagent (slightly higher cost)
@@ -67,7 +76,7 @@ You can also tell the solvers to use another skill by mentioning it inside the t
 ### 2. `main`
 
 **How it works**
-- Spawn N independent solver subagents.
+- Spawn N independent solver subagents (using solver-model).
 - The main orchestrator evaluates and ranks the solutions itself.
 - No separate Judge is created.
 
@@ -87,7 +96,7 @@ You can also tell the solvers to use another skill by mentioning it inside the t
 ### 3. `tournament`
 
 **How it works**
-- Spawn N independent solver subagents.
+- Spawn N independent solver subagents (using solver-model).
 - Solutions compete through pairwise critiques.
 - Final ranking is produced from the critiques + rubric.
 
@@ -123,6 +132,7 @@ You can also tell the solvers to use another skill by mentioning it inside the t
 - You can reference other skills inside the task string (e.g. “using the data engineer skill…”).
 - Prefer worktree isolation for code-writing tasks.
 - Combine with Plan Mode first when the high-level design is still unclear.
+- Use a cheaper model for solvers and a stronger model for the Judge to balance cost and ranking quality.
 
 ---
 
@@ -132,13 +142,17 @@ You can also tell the solvers to use another skill by mentioning it inside the t
 
 /arena "Refactor the auth middleware to support both JWT and API keys without breaking existing clients" n=4 strategy=judge
 
+**Judge with different models for solvers and judge**
+
+/arena "Refactor the auth middleware to support both JWT and API keys without breaking existing clients" n=4 strategy=judge solver-model=sonnet judge-model=opus
+
 **Main strategy + another skill**
 
 /arena "using the data engineer skill, optimize the database query that fetches user permissions — keep the same public API" n=3 strategy=main
 
-**Tournament strategy**
+**Tournament strategy with a single model for everything**
 
-/arena "Design the new rate-limiting system for the public API. Compare token-bucket vs sliding-window vs fixed-window approaches and recommend one" n=4 strategy=tournament
+/arena "Design the new rate-limiting system for the public API. Compare token-bucket vs sliding-window vs fixed-window approaches and recommend one" n=4 strategy=tournament model=sonnet
 
 ---
 
