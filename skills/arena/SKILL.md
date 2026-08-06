@@ -1,7 +1,7 @@
 ---
 name: arena
-description: "Run Arena Mode — spawn N independent agents on the exact same task, collect their solutions, score and rank them, then return the best (or a ranked shortlist). Use for ambiguous bugs, design trade-offs, refactors with multiple valid approaches, optimizations, or any task where competing solutions improve quality. Supports strategies: judge (default), main, tournament. Supports model selection via solver-model=, judge-model=, or model=."
-disable-model-invocation: false
+description: "Run Arena Mode — spawn N agents on the same task, rank their solutions, and return the best. Use for ambiguous bugs, design trade-offs, refactors, or optimizations with multiple valid approaches."
+disable-model-invocation: true
 ---
 
 # Arena Mode
