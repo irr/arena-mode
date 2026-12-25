@@ -1,5 +1,7 @@
 # Arena Mode — Claude Code Plugin
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-lightgrey.svg)](https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE)
+
 **Arena Mode** runs multiple independent agents on the *exact same task* in parallel, then scores and ranks their solutions. It is inspired by Grok Build’s Arena feature and shipped as a Claude Code plugin that adds the `/arena-mode:arena` skill (bare `/arena` when installed manually).
 
 This is useful whenever a problem has multiple valid approaches (refactors, design decisions, optimizations, ambiguous bugs, etc.). Instead of trusting a single agent path, you get competing solutions and a clear ranking.
@@ -200,3 +202,10 @@ arena-mode/
 ├── README.md
 └── LICENSE
 ```
+
+## License
+
+This repo's own code, plugin manifest, skill, and documentation are licensed under
+the [MIT + No Claude License (MITNC-1.0)](https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE),
+Copyright (c) 2026 irr — see [`LICENSE`](LICENSE). MITNC-1.0 is source-available,
+not OSI open source. Earlier revisions were published under the MIT License.

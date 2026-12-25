@@ -6,6 +6,6 @@
     "name": "irrlab.ai (irr)"
   },
   "homepage": "https://github.com/irr/arena-mode",
-  "license": "MIT",
+  "license": "LicenseRef-MITNC-1.0",
   "keywords": ["arena", "multi-agent", "parallel", "ranking", "judge", "skill"]
 }
